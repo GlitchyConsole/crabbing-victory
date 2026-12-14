@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://duuv2qhwh2n1l"]
+
+[ext_resource type="Texture2D" uid="uid://de18i651jcddq" path="res://crab.png" id="1_kq7ac"]
+[ext_resource type="Texture2D" uid="uid://kq56x7tdjxke" path="res://I THINK THATS AN OTTER.png" id="2_6e1uj"]
+
+[node name="end_screen" type="Control" unique_id=1989309875]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crab" type="Sprite2D" parent="." unique_id=526346980]
+position = Vector2(149, 341)
+texture = ExtResource("1_kq7ac")
+
+[node name="Label" type="Label" parent="." unique_id=1547725292]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.97700006
+anchor_bottom = 0.42400002
+offset_right = -426.50403
+offset_bottom = 0.24798584
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+text = "thank you for playing
+a game made by Glitchy_console for
+THE MFG GAMBLER'S jam
+it was made in 6 days(the jame period was about 7 days but i got burnt out)"
+horizontal_alignment = 1
+
+[node name="IThinkThatsAnOtter" type="Sprite2D" parent="." unique_id=2082722005]
+position = Vector2(944, 554.00006)
+scale = Vector2(0.8333333, 0.8697917)
+texture = ExtResource("2_6e1uj")

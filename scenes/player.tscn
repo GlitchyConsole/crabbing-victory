@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://b8xr6e7snh1vv"]
+
+[ext_resource type="Script" uid="uid://dlajhr80wp6ni" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://de18i651jcddq" path="res://crab.png" id="2_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjrip"]
+size = Vector2(177, 70)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 16.0
+height = 150.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
+radius = 17.0
+height = 116.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(99, 185.5)
+
+[node name="player" type="CharacterBody2D" unique_id=305773160 groups=["player"]]
+script = ExtResource("1_g2els")
+movement_speed = 2142
+jump_force = 30
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=685949387]
+position = Vector2(3.5, 9)
+shape = SubResource("RectangleShape2D_fjrip")
+
+[node name="hitboxes" type="Node2D" parent="." unique_id=446981511]
+
+[node name="punch_rang" type="Area2D" parent="hitboxes" unique_id=938489584]
+collision_layer = 3
+collision_mask = 3
+
+[node name="punch_rang_hitbox" type="CollisionShape2D" parent="hitboxes/punch_rang" unique_id=1594717395]
+position = Vector2(98, -7)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g2els")
+disabled = true
+
+[node name="punch_left" type="Area2D" parent="hitboxes" unique_id=1148223402]
+
+[node name="punch_left_rang" type="CollisionShape2D" parent="hitboxes/punch_left" unique_id=975559679]
+position = Vector2(-77, -5)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_qhqgy")
+disabled = true
+
+[node name="fall" type="Area2D" parent="hitboxes" unique_id=1517538119]
+collision_layer = 3
+collision_mask = 3
+
+[node name="falling_hitbox" type="CollisionShape2D" parent="hitboxes/fall" unique_id=1055581189]
+position = Vector2(2.5, 91.25)
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="pivot" type="Marker2D" parent="." unique_id=1117504725]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1715821379]
+texture = ExtResource("2_g2els")
+
+[node name="Timer" type="Timer" parent="." unique_id=356683472]
+wait_time = 10.0
+
+[connection signal="body_entered" from="hitboxes/punch_rang" to="." method="_on_punch_rang_body_entered"]
+[connection signal="body_entered" from="hitboxes/punch_left" to="." method="_on_punch_left_body_entered"]
+[connection signal="body_entered" from="hitboxes/fall" to="." method="_on_fall_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
